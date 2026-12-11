@@ -6,44 +6,39 @@ interface LogoProps {
 }
 
 export const VivokiLogo: React.FC<LogoProps> = ({ variant = 'light', size = 'md' }) => {
-  const iconSize = size === 'lg' ? 'w-10 h-10' : size === 'sm' ? 'w-8 h-8' : 'w-9 h-9';
+  const iconSize = size === 'lg' ? 'w-11 h-11' : size === 'sm' ? 'w-8 h-8' : 'w-9 h-9';
   const titleSize = size === 'lg' ? 'text-2xl' : size === 'sm' ? 'text-lg' : 'text-[22px]';
   const subSize = size === 'lg' ? 'text-[10px]' : 'text-[9px]';
 
-  const titleColor = variant === 'dark' ? 'text-white' : 'text-[#110045]';
-  const subColor = variant === 'dark' ? 'text-sky-200/80' : 'text-[#626B94]';
+  const titleColor = variant === 'dark' ? 'text-white' : 'text-[#090B18]';
+  const subColor = variant === 'dark' ? 'text-white/40' : 'text-[#626B94]';
+  const primary = variant === 'dark' ? '#FFFFFF' : '#090B18';
+  const signal = variant === 'dark' ? '#45C8FF' : '#168FF0';
 
   return (
     <div className="inline-flex items-center gap-2.5 select-none" role="img" aria-label="Vivoki by IWIL Ignite">
       <svg
-        viewBox="0 0 36 36"
+        viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`${iconSize} shrink-0 drop-shadow-sm`}
+        className={`${iconSize} shrink-0`}
         aria-hidden="true"
       >
-        <defs>
-          <linearGradient id={`vivoki-grad-${variant}-${size}`} x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#168FF0" />
-            <stop offset="100%" stopColor="#110045" />
-          </linearGradient>
-        </defs>
-        <rect width="36" height="36" rx="8" fill={`url(#vivoki-grad-${variant}-${size})`} />
         <path
-          d="M10.5 11.5L18 25.5L25.5 11.5"
-          stroke="#FFFFFF"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          d="M4.8 5.5H13.4L21.1 22.6L16.7 34.1C16.1 35.7 13.9 35.8 13.2 34.2L3.1 10.1C2.2 8 3.1 5.5 4.8 5.5Z"
+          fill={primary}
         />
-        <circle cx="26.5" cy="24.5" r="2.2" fill="#02B7EB" />
+        <path
+          d="M27.2 5.5H35.7C37.5 5.5 38.3 8 37.4 10.1L27.2 34.3C26.8 35.3 25.8 36 24.7 36H15.3L20.2 23.8L27.2 5.5Z"
+          fill={signal}
+        />
       </svg>
       <div className="flex flex-col leading-none">
         <span className={`font-display font-extrabold tracking-tight leading-none ${titleSize} ${titleColor}`}>
-          Vivoki<span className="text-[#168FF0]">.</span>
+          Vivoki
         </span>
         <span className={`font-sans font-bold uppercase tracking-[0.14em] mt-1 leading-none ${subSize} ${subColor}`}>
-          by IWIL Ignite
+          Capability Intelligence
         </span>
       </div>
     </div>
