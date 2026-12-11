@@ -71,8 +71,8 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
           scrolled || activeRoute !== 'home'
-            ? 'vivoki-glass-header border-b border-[#E2E8F0]/90 shadow-[0_6px_28px_rgba(17,0,69,0.05)]'
-            : 'bg-white/75 backdrop-blur-md border-b border-[#E2E8F0]/40'
+            ? 'bg-[#070B24]/92 backdrop-blur-xl border-b border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.22)]'
+            : 'bg-[#070B24]/68 backdrop-blur-xl border-b border-white/8'
         }`}
       >
         <div
@@ -86,7 +86,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
             className="text-left focus:outline-none cursor-pointer shrink-0"
             aria-label="Go to Vivoki Home"
           >
-            <VivokiLogo variant="light" size="md" />
+            <VivokiLogo variant="dark" size="md" />
           </button>
 
           {/* Desktop Navigation — visible from xl+ so 768px–1279px stays crisp with zero clipping */}
@@ -110,8 +110,8 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                 onClick={item.action}
                 className={`px-3 py-1.5 rounded-lg text-[13px] font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                   item.active
-                    ? 'bg-[#EBF7FD] text-[#110045]'
-                    : 'text-[#626B94] hover:text-[#110045] hover:bg-[#F4F8FC]'
+                    ? 'bg-white/12 text-white'
+                    : 'text-slate-300 hover:text-white hover:bg-white/8'
                 }`}
               >
                 <span>{item.label}</span>
@@ -119,8 +119,8 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                   <span
                     className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md leading-none ${
                       item.badge === 'DEMO'
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                        : 'bg-[#EBF7FD] text-[#168FF0]'
+                        ? 'bg-emerald-400/15 text-emerald-300 border border-emerald-300/20'
+                        : 'bg-[#168FF0]/20 text-[#7DDCFF]'
                     }`}
                   >
                     {item.badge}
@@ -136,21 +136,21 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
               onClick={onOpenCookies}
               title="Cookie & Privacy Settings"
               aria-label="Cookie & Privacy Settings"
-              className="p-2 rounded-lg text-[#626B94] hover:text-[#110045] hover:bg-[#F4F8FC] transition-colors cursor-pointer"
+              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             >
               <SlidersHorizontal className="w-4 h-4" />
             </button>
 
             <button
               onClick={() => onOpenAuth('signin')}
-              className="hidden sm:inline-flex px-3.5 py-2 rounded-lg text-[13px] font-semibold text-[#110045] hover:bg-[#F4F8FC] transition-colors cursor-pointer"
+              className="hidden sm:inline-flex px-3.5 py-2 rounded-lg text-[13px] font-semibold text-white hover:bg-white/10 transition-colors cursor-pointer"
             >
               Sign in
             </button>
 
             <button
               onClick={() => onOpenAuth('signup')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#110045] text-white text-[13px] font-semibold hover:bg-[#1D0A6B] shadow-sm transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#110045] text-[13px] font-bold hover:bg-[#CFF6FF] shadow-sm transition-all cursor-pointer"
             >
               <span>Get Started</span>
             </button>
@@ -158,7 +158,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
             <button
               onClick={() => setDrawerOpen(true)}
               aria-label="Toggle navigation menu"
-              className="p-2 rounded-xl text-[#110045] bg-[#F4F8FC] hover:bg-[#EBF7FD] border border-[#E2E8F0] transition-colors cursor-pointer"
+              className="p-2 rounded-xl text-white bg-white/8 hover:bg-white/14 border border-white/12 transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
