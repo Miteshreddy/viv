@@ -1,0 +1,10 @@
+{
+  "description": "Provides a live preview of the imported web app and prepares it for deployment, helping project teams verify their setup and preview releases.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
