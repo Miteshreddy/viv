@@ -132,6 +132,22 @@
   background-size: 28px 28px;
 }
 
+.premium-radar-grid-light {
+  background-image:
+    linear-gradient(rgba(64, 99, 145, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(64, 99, 145, .07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.capability-paper-grid {
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(30, 74, 132, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 74, 132, .035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
 @keyframes premium-marquee {
   to { transform: translateX(-50%); }
 }
