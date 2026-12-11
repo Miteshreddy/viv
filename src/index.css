@@ -92,6 +92,43 @@
   animation: floatGentle 6s ease-in-out infinite;
 }
 
+.premium-home {
+  --premium-ink: #0a0b12;
+  font-feature-settings: "ss01" 1, "ss03" 1;
+}
+
+.premium-display {
+  font-family: var(--font-display);
+  font-size: clamp(3.35rem, 7vw, 7.5rem);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.07em;
+}
+
+.premium-kicker {
+  font-size: 0.625rem;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.premium-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.premium-ticker {
+  animation: premium-marquee 28s linear infinite;
+}
+
+@keyframes premium-marquee {
+  to { transform: translateX(-50%); }
+}
+
 /* Vivoki Capability OS — cinematic landing system */
 .vivoki-hero-v2 {
   isolation: isolate;

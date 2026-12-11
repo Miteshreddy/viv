@@ -1,14 +1,9 @@
 import React, { useState } from 'react';
 import { HeaderNav, type ActiveRoute } from './components/HeaderNav';
-import { HeroShowcase } from './components/HeroShowcase';
-import { PillarsAndSplitShowcase } from './components/PillarsAndSplitShowcase';
-import { HowVivokiWorks } from './components/HowVivokiWorks';
-import { DiagnosticPreview } from './components/DiagnosticPreview';
-import { PlatformTourPlayer } from './components/PlatformTourPlayer';
 import { SimulationsExplorer } from './components/SimulationsExplorer';
-import { EnterpriseAndPricing } from './components/EnterpriseAndPricing';
 import { WorkspaceViews } from './components/WorkspaceViews';
 import { FaqAndFooter, SupportAndModals } from './components/SupportAndModals';
+import { PremiumHome } from './components/PremiumHome';
 
 export function App() {
   const [activeRoute, setActiveRoute] = useState<ActiveRoute>('home');
@@ -41,15 +36,11 @@ export function App() {
 
       <main className="flex-1">
         {activeRoute === 'home' ? (
-          <>
-            <HeroShowcase onNavigate={handleNavigate} onOpenDemo={() => setDemoModalOpen(true)} />
-            <PillarsAndSplitShowcase onNavigate={handleNavigate} />
-            <HowVivokiWorks onNavigate={handleNavigate} />
-            <DiagnosticPreview onNavigate={handleNavigate} />
-            <PlatformTourPlayer onOpenDemo={() => setDemoModalOpen(true)} onNavigate={handleNavigate} />
-            <SimulationsExplorer onNavigate={handleNavigate} />
-            <EnterpriseAndPricing onNavigate={handleNavigate} onOpenAuth={(m) => setAuthModal(m)} />
-          </>
+          <PremiumHome
+            onNavigate={handleNavigate}
+            onOpenDemo={() => setDemoModalOpen(true)}
+            onOpenAuth={(mode) => setAuthModal(mode)}
+          />
         ) : activeRoute === 'simulations' ? (
           <SimulationsExplorer fullPage />
         ) : (
@@ -57,7 +48,9 @@ export function App() {
         )}
       </main>
 
-      <FaqAndFooter onNavigate={handleNavigate} onOpenCookies={() => setCookieModalOpen(true)} />
+      {activeRoute !== 'home' && (
+        <FaqAndFooter onNavigate={handleNavigate} onOpenCookies={() => setCookieModalOpen(true)} />
+      )}
 
       <SupportAndModals
         onNavigate={handleNavigate}
