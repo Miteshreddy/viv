@@ -15,6 +15,9 @@ import {
   ChevronRight,
   Lock,
   SlidersHorizontal,
+  ArrowUpRight,
+  BarChart3,
+  KeyRound,
 } from 'lucide-react';
 import { VivokiLogo } from './VivokiBrand';
 
@@ -60,6 +63,20 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [drawerOpen]);
 
   const go = (route: ActiveRoute, anchor?: string) => {
     setDrawerOpen(false);
@@ -166,7 +183,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
         </div>
       </header>
 
-      {/* Slide-out Complete Navigation Drawer */}
+      {/* Capability index drawer */}
       <AnimatePresence>
         {drawerOpen && (
           <div className="fixed inset-0 z-50 flex justify-end">
@@ -175,195 +192,152 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setDrawerOpen(false)}
-              className="fixed inset-0 bg-[#110045]/35 backdrop-blur-sm"
+              className="fixed inset-0 bg-[#07152b]/38 backdrop-blur-[3px]"
             />
             <motion.aside
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-              className="relative w-full max-w-md bg-white h-full shadow-2xl border-l border-[#E2E8F0] flex flex-col overflow-hidden"
+              transition={{ type: 'spring', damping: 32, stiffness: 330, mass: 0.8 }}
+              className="nav-drawer relative w-full max-w-[560px] h-full flex flex-col overflow-hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Vivoki navigation"
             >
-              <div className="px-6 py-5 border-b border-[#E2E8F0] flex items-center justify-between bg-[#FAFCFF]">
-                <VivokiLogo variant="light" size="sm" />
+              <div className="nav-drawer-header">
+                <div>
+                  <VivokiLogo variant="light" size="sm" />
+                  <p>AI capability system</p>
+                </div>
                 <button
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close navigation menu"
-                  className="p-2 rounded-lg text-[#626B94] hover:text-[#110045] hover:bg-[#EBF7FD] transition-colors cursor-pointer"
+                  className="nav-drawer-close"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-6 py-6 space-y-7">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#626B94] mb-3">Platform</p>
-                  <div className="space-y-1">
+              <div className="nav-drawer-scroll">
+                <section className="nav-drawer-section">
+                  <div className="nav-drawer-section-heading">
+                    <span>01</span>
+                    <p>Practice</p>
+                  </div>
+                  <button className="nav-drawer-feature" onClick={() => go('simulations')}>
+                    <span className="nav-drawer-feature-icon"><Sparkles className="w-5 h-5" /></span>
+                    <span className="nav-drawer-feature-copy">
+                      <small>95 role-based scenarios</small>
+                      <strong>Workplace simulations</strong>
+                      <span>Make the call. See the capability signal.</span>
+                    </span>
+                    <ArrowUpRight className="w-5 h-5" />
+                  </button>
+                </section>
+
+                <section className="nav-drawer-section">
+                  <div className="nav-drawer-section-heading">
+                    <span>02</span>
+                    <p>Platform</p>
+                  </div>
+                  <div className="nav-drawer-grid">
                     {[
-                      {
-                        label: 'Workplace Simulations',
-                        badge: 'New',
-                        badgeStyle: 'bg-[#168FF0] text-white',
-                        icon: Sparkles,
-                        onClick: () => go('simulations'),
-                      },
-                      { label: '4 Strategic Pillars', icon: Layers, onClick: () => go('home', 'domains') },
-                      { label: 'Platform Tour', icon: PlayCircle, onClick: () => go('home', 'platform-tour') },
-                      { label: 'Workforce Curriculum', icon: BookOpen, onClick: () => go('learn') },
-                      { label: 'Verify Credential', icon: Award, onClick: () => go('verify') },
+                      { label: 'Strategic pillars', meta: '4 capability domains', icon: Layers, onClick: () => go('home', 'domains') },
+                      { label: 'Workforce curriculum', meta: 'Learn by role', icon: BookOpen, onClick: () => go('learn') },
+                      { label: 'Verify credential', meta: 'Public evidence', icon: Award, onClick: () => go('verify') },
+                      { label: 'How it works', meta: 'From test to proof', icon: PlayCircle, onClick: () => go('home', 'how-it-works') },
                     ].map((item) => (
-                      <button
-                        key={item.label}
-                        onClick={item.onClick}
-                        className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#110045] hover:bg-[#F4F8FC] transition-colors cursor-pointer group"
-                      >
-                        <span className="flex items-center gap-3">
-                          <item.icon className="w-4 h-4 text-[#168FF0]" />
-                          {item.label}
-                          {item.badge && (
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${item.badgeStyle}`}>
-                              {item.badge}
-                            </span>
-                          )}
-                        </span>
-                        <ChevronRight className="w-4 h-4 text-[#94A3B8] group-hover:translate-x-0.5 transition-transform" />
+                      <button key={item.label} onClick={item.onClick} className="nav-drawer-tile">
+                        <item.icon className="w-4 h-4" />
+                        <strong>{item.label}</strong>
+                        <small>{item.meta}</small>
+                        <ArrowUpRight className="nav-drawer-tile-arrow w-3.5 h-3.5" />
                       </button>
                     ))}
                   </div>
-                </div>
+                </section>
 
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#626B94] mb-3">
-                    Standards &amp; Research
-                  </p>
-                  <div className="space-y-1">
-                    <button
-                      onClick={() => go('integrity')}
-                      className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#110045] hover:bg-[#F4F8FC] transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-3">
-                        <ShieldCheck className="w-4 h-4 text-[#059669]" />
-                        Academic Integrity
-                      </span>
-                      <ChevronRight className="w-4 h-4 text-[#94A3B8]" />
+                <section className="nav-drawer-section">
+                  <div className="nav-drawer-section-heading">
+                    <span>03</span>
+                    <p>Standards &amp; evidence</p>
+                  </div>
+                  <div className="nav-drawer-index">
+                    <button onClick={() => go('integrity')}>
+                      <span className="nav-drawer-index-icon"><ShieldCheck className="w-4 h-4" /></span>
+                      <span><strong>Academic integrity</strong><small>Fair testing, scoring and appeals</small></span>
+                      <span className="nav-drawer-index-number">A</span>
                     </button>
-                    <button
-                      onClick={() => go('home', 'ai-paradox')}
-                      className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#110045] hover:bg-[#F4F8FC] transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-3">
-                        <Layers className="w-4 h-4 text-[#D97706]" />
-                        Workplace Reality Data
-                      </span>
-                      <ChevronRight className="w-4 h-4 text-[#94A3B8]" />
+                    <button onClick={() => go('home', 'ai-paradox')}>
+                      <span className="nav-drawer-index-icon"><BarChart3 className="w-4 h-4" /></span>
+                      <span><strong>Workplace reality data</strong><small>The evidence behind the capability gap</small></span>
+                      <span className="nav-drawer-index-number">B</span>
                     </button>
                   </div>
-                </div>
+                </section>
 
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#626B94] mb-3">General</p>
-                  <div className="space-y-1">
-                    <button
-                      onClick={() => go('home', 'how-it-works')}
-                      className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#110045] hover:bg-[#F4F8FC] transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-3">
-                        <PlayCircle className="w-4 h-4 text-[#168FF0]" />
-                        How It Works
-                      </span>
-                      <ChevronRight className="w-4 h-4 text-[#94A3B8]" />
-                    </button>
-                    <button
-                      onClick={() => go('home', 'faq')}
-                      className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#110045] hover:bg-[#F4F8FC] transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-3">
-                        <HelpCircle className="w-4 h-4 text-[#626B94]" />
-                        FAQ
-                      </span>
-                      <ChevronRight className="w-4 h-4 text-[#94A3B8]" />
-                    </button>
+                <section className="nav-drawer-section">
+                  <div className="nav-drawer-section-heading">
+                    <span>04</span>
+                    <p>For organizations</p>
                   </div>
-                </div>
-
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#626B94] mb-3">
-                    Organizations &amp; Enterprise
-                  </p>
-                  <div className="space-y-1.5">
-                    <button
-                      onClick={() => go('organization')}
-                      className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#110045] bg-[#F4F8FC] hover:bg-[#EBF7FD] transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <Building2 className="w-4 h-4 text-[#168FF0]" />
-                        Organizations Directory
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#110045] text-white">
-                          PORTAL
-                        </span>
-                      </span>
-                      <ChevronRight className="w-4 h-4 text-[#94A3B8]" />
-                    </button>
-
-                    <button
-                      onClick={() => go('org-hr')}
-                      className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#110045] bg-[#F0FDF4] hover:bg-emerald-100/70 transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <Sparkles className="w-4 h-4 text-[#059669]" />
-                        Workforce Demo Sandbox
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#059669] text-white">
-                          LIVE DEMO
-                        </span>
-                      </span>
-                      <ChevronRight className="w-4 h-4 text-[#059669]" />
-                    </button>
-
-                    <button
-                      onClick={() => go('org-guide')}
-                      className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#110045] hover:bg-[#F4F8FC] transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-3">
-                        <GraduationCap className="w-4 h-4 text-[#7C3AED]" />
-                        LMS &amp; Moodle Integration Guide
-                      </span>
-                      <ChevronRight className="w-4 h-4 text-[#94A3B8]" />
-                    </button>
+                  <div className="nav-drawer-enterprise">
+                    <div className="nav-drawer-enterprise-intro">
+                      <Building2 className="w-5 h-5" />
+                      <div>
+                        <strong>Deploy capability at workforce scale.</strong>
+                        <p>Benchmarks, cohorts, LMS delivery and verified outcomes.</p>
+                      </div>
+                    </div>
+                    <div className="nav-drawer-enterprise-links">
+                      <button onClick={() => go('organization')}>
+                        Organization portal <ChevronRight className="w-4 h-4" />
+                      </button>
+                      <button onClick={() => go('org-hr')}>
+                        Live workforce sandbox <span>DEMO</span>
+                      </button>
+                      <button onClick={() => go('org-guide')}>
+                        LMS integration guide <GraduationCap className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
+                </section>
+
+                <div className="nav-drawer-utility">
+                  <button onClick={() => go('home', 'faq')}><HelpCircle className="w-4 h-4" /> Common questions</button>
+                  <button
+                    onClick={() => {
+                      setDrawerOpen(false);
+                      onOpenCookies();
+                    }}
+                  >
+                    <SlidersHorizontal className="w-4 h-4" /> Privacy controls
+                  </button>
                 </div>
               </div>
 
-              <div className="p-5 border-t border-[#E2E8F0] bg-[#FAFCFF] space-y-2.5">
-                <div className="grid grid-cols-2 gap-2.5">
+              <div className="nav-drawer-footer">
+                <div>
                   <button
                     onClick={() => {
                       setDrawerOpen(false);
                       onOpenAuth('signin');
                     }}
-                    className="py-2.5 px-4 rounded-xl border border-[#CBD5E1] text-sm font-semibold text-[#110045] hover:bg-white transition-colors cursor-pointer"
+                    className="nav-drawer-signin"
                   >
-                    Sign in
+                    <KeyRound className="w-4 h-4" /> Sign in
                   </button>
                   <button
                     onClick={() => {
                       setDrawerOpen(false);
                       onOpenAuth('signup');
                     }}
-                    className="py-2.5 px-4 rounded-xl bg-[#110045] text-white text-sm font-semibold hover:bg-[#1D0A6B] transition-colors cursor-pointer"
+                    className="nav-drawer-start"
                   >
-                    Get Started
+                    Start free assessment <ArrowUpRight className="w-4 h-4" />
                   </button>
                 </div>
-                <button
-                  onClick={() => {
-                    setDrawerOpen(false);
-                    onOpenCookies();
-                  }}
-                  className="w-full py-2 text-xs font-medium text-[#626B94] hover:text-[#110045] flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <Lock className="w-3.5 h-3.5" />
-                  Cookie &amp; Privacy Settings
-                </button>
+                <p><Lock className="w-3 h-3" /> Private by design · Responses never train public models</p>
               </div>
             </motion.aside>
           </div>
