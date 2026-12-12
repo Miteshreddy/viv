@@ -20,19 +20,19 @@ export const PremiumHero: React.FC<PremiumHeroProps> = ({ onNavigate, onOpenDemo
           src="/images/capability-landscape.png"
           alt="A tactile landscape of layered materials representing workforce capability"
           style={{ y: imageY, scale: imageScale }}
+          animate={{ x: [0, -12, 8, 0], rotate: [0, 0.12, -0.08, 0] }}
+          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute inset-0 h-full w-full object-cover"
         />
+        <div className="river-shimmer absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-b from-white/94 via-white/76 to-white/5" />
         <div className="absolute inset-x-0 top-0 h-px bg-white" />
 
         <div className="relative z-10 mx-auto max-w-6xl px-5 pt-14 text-center sm:px-10 sm:pt-20">
-          <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} className="inline-flex items-center gap-3 rounded-full border border-[#b9c7d9] bg-white/75 px-4 py-2 text-[10px] font-black uppercase tracking-[.2em] backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-[#1268e8]" /> AI adoption is not AI readiness
-          </motion.div>
-          <motion.h1 initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:.08,duration:.65}} className="mx-auto mt-8 max-w-6xl text-[clamp(3.7rem,8.4vw,8.7rem)] font-semibold leading-[.84] tracking-[-.075em]">
-            You deployed AI.<br/><span className="font-serif font-normal italic text-[#1268e8]">Are your people ready?</span>
+          <motion.h1 initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:.08,duration:.65}} className="mx-auto max-w-6xl text-[clamp(3.7rem,8.4vw,8.7rem)] font-semibold leading-[.92] tracking-[-.075em]">
+            You deployed AI.<span className="mt-2 block font-serif font-normal italic leading-[.86] text-[#1268e8] sm:mt-4">Are your people ready?</span>
           </motion.h1>
-          <motion.p initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:.16}} className="mx-auto mt-8 max-w-2xl text-base font-medium leading-7 text-[#485a73] sm:text-lg">
+          <motion.p initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:.16}} className="mx-auto mt-10 max-w-2xl text-base font-medium leading-7 text-[#485a73] sm:text-lg">
             Vivoki tests how people handle real AI decisions, exposes the gaps that create business risk, and builds verified capability—role by role.
           </motion.p>
           <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.24}} className="mt-8 flex flex-wrap items-center justify-center gap-3">

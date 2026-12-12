@@ -148,6 +148,29 @@
   mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
 
+.river-shimmer {
+  pointer-events: none;
+  background:
+    linear-gradient(
+      108deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.08) 40%,
+      rgba(255, 255, 255, 0.48) 50%,
+      rgba(118, 211, 255, 0.12) 58%,
+      transparent 70%
+    );
+  background-size: 240% 100%;
+  mix-blend-mode: soft-light;
+  animation: river-light-pass 11s ease-in-out infinite;
+}
+
+@keyframes river-light-pass {
+  0%, 18% { background-position: 180% 0; opacity: 0; }
+  34% { opacity: 0.8; }
+  70% { background-position: -80% 0; opacity: 0.6; }
+  100% { background-position: -80% 0; opacity: 0; }
+}
+
 @keyframes premium-marquee {
   to { transform: translateX(-50%); }
 }

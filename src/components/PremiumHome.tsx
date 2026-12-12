@@ -4,15 +4,15 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
-  Gauge,
   Inbox,
 } from 'lucide-react';
 import type { ActiveRoute } from './HeaderNav';
-import { DOMAIN_PILLARS, EIGHT_SCORING_PARAMETERS, SIMULATION_SUITES } from '../data/vivokiData';
+import { DOMAIN_PILLARS, SIMULATION_SUITES } from '../data/vivokiData';
 import { VivokiLogo } from './VivokiBrand';
 import { PremiumHero } from './PremiumHero';
 import { PremiumPricing } from './PremiumPricing';
 import { PremiumEnterprise } from './PremiumEnterprise';
+import { ScoringLab } from './ScoringLab';
 
 interface PremiumHomeProps {
   onNavigate: (route: ActiveRoute, anchor?: string) => void;
@@ -58,9 +58,7 @@ export const PremiumHome: React.FC<PremiumHomeProps> = ({ onNavigate, onOpenDemo
         </div>
       </section>
 
-      <section className="border-b border-[#dbe3ee] bg-white px-5 py-24 sm:px-10 sm:py-36">
-        <div className="mx-auto max-w-[1400px]"><div className="text-center"><p className="premium-kicker">NOT A BLACK BOX</p><h2 className="premium-display mt-5">Eight lenses.<br/>Every response.</h2></div><div className="mt-16 grid gap-px overflow-hidden rounded-[28px] border border-black/15 bg-black/15 sm:grid-cols-2 lg:grid-cols-4">{EIGHT_SCORING_PARAMETERS.map((item,index)=><div key={item.name} className="min-h-56 bg-[#f8fafc] p-6"><div className="flex items-center justify-between"><span className="font-mono text-[10px] text-black/35">0{index+1}</span><Gauge className="h-4 w-4 text-[#168ff0]"/></div><h3 className="mt-16 text-lg font-black">{item.name}</h3><p className="mt-3 text-xs leading-5 text-black/50">{item.description}</p></div>)}</div></div>
-      </section>
+      <ScoringLab />
 
       <PremiumEnterprise onNavigate={onNavigate} onOpenDemo={onOpenDemo} />
 
