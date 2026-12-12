@@ -42,7 +42,7 @@ export function App() {
             onOpenAuth={(mode) => setAuthModal(mode)}
           />
         ) : activeRoute === 'simulations' ? (
-          <SimulationsExplorer fullPage />
+          <SimulationsExplorer fullPage onNavigate={handleNavigate} />
         ) : (
           <WorkspaceViews route={activeRoute} onNavigate={handleNavigate} />
         )}

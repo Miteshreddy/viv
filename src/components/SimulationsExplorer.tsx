@@ -14,6 +14,8 @@ import {
   Megaphone,
   ShieldAlert,
   RotateCcw,
+  ArrowLeft,
+  Activity,
 } from 'lucide-react';
 import { SIMULATION_SUITES } from '../data/vivokiData';
 import type { ActiveRoute } from './HeaderNav';
@@ -58,15 +60,23 @@ export const SimulationsExplorer: React.FC<SimulationsExplorerProps> = ({ onNavi
   };
 
   return (
-    <section className={`${fullPage ? 'pt-28 pb-20' : 'py-20 sm:py-24'} bg-white relative overflow-hidden`}>
+    <section className={`${fullPage ? 'simulation-shell pt-28 pb-20' : 'py-20 sm:py-24'} bg-white relative overflow-hidden`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {fullPage && (
+          <div className="simulation-pagebar">
+            <button onClick={() => onNavigate?.('home')} className="workspace-back-link">
+              <ArrowLeft className="w-3.5 h-3.5" /> Vivoki home
+            </button>
+            <span><Activity className="w-4 h-4" /> Live decision environment</span>
+          </div>
+        )}
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF7FD] text-[#168FF0] text-xs font-bold uppercase tracking-wider">
+            <span className="workspace-kicker inline-flex items-center gap-2">
               <Inbox className="w-3.5 h-3.5" /> 6 Department Packs • 19 Specializations • 95 Live Scenarios
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#110045] mt-3 tracking-tight">
+            <h2 className="simulation-title font-display text-3xl sm:text-5xl font-extrabold text-[#110045] mt-3 tracking-tight">
               Workplace AI Inbox Simulations
             </h2>
             <p className="text-[#626B94] mt-2 max-w-2xl">
@@ -101,9 +111,9 @@ export const SimulationsExplorer: React.FC<SimulationsExplorerProps> = ({ onNavi
               <button
                 key={s.id}
                 onClick={() => handleSelectSuite(s.id)}
-                className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+                className={`simulation-suite-tab p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#110045] text-white border-[#110045] shadow-lg shadow-[#110045]/15'
+                    ? 'is-active bg-[#1268E8] text-white border-[#1268E8]'
                     : 'bg-[#FAFCFF] text-[#110045] border-[#E2E8F0] hover:border-[#168FF0]'
                 }`}
               >
@@ -131,7 +141,7 @@ export const SimulationsExplorer: React.FC<SimulationsExplorerProps> = ({ onNavi
         <div className="grid lg:grid-cols-12 gap-7 items-start">
           {/* Left Role Specializations & 5 Scenarios per Role */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="p-5 rounded-2xl bg-[#F4F8FC] border border-[#E2E8F0]">
+            <div className="simulation-suite-summary p-5 rounded-2xl bg-[#F4F8FC] border border-[#E2E8F0]">
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#168FF0]">
                 {suite.roleCount} Role Specializations • {suite.scenarioCount} Scenarios
               </p>
@@ -146,7 +156,7 @@ export const SimulationsExplorer: React.FC<SimulationsExplorerProps> = ({ onNavi
                   <button
                     key={r.id}
                     onClick={() => setActiveRoleIdx(idx)}
-                    className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                    className={`simulation-role w-full text-left p-4 rounded-2xl border transition-all cursor-pointer ${
                       active
                         ? 'bg-white border-[#168FF0] shadow-md ring-2 ring-[#168FF0]/15'
                         : 'bg-[#FAFCFF] border-[#E2E8F0] hover:bg-white'
@@ -183,13 +193,13 @@ export const SimulationsExplorer: React.FC<SimulationsExplorerProps> = ({ onNavi
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
-                className="rounded-3xl border border-[#E2E8F0] bg-white shadow-[0_24px_60px_rgba(17,0,69,0.08)] overflow-hidden"
+                className="simulation-inbox rounded-3xl border border-[#E2E8F0] bg-white overflow-hidden"
               >
                 {/* Inbox Chrome */}
-                <div className="px-6 py-4 bg-[#0B1536] text-white flex flex-wrap items-center justify-between gap-3">
+                <div className="simulation-inbox-bar px-6 py-4 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <Inbox className="w-4 h-4 text-[#02B7EB]" />
-                    <span className="font-mono text-xs text-sky-200">{role.name} • Live Triage Inbox</span>
+                    <span className="font-mono text-xs text-[#51647f]">{role.name} • Live Triage Inbox</span>
                   </div>
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ${
@@ -211,7 +221,7 @@ export const SimulationsExplorer: React.FC<SimulationsExplorerProps> = ({ onNavi
                   </div>
 
                   {!isUnlocked ? (
-                    <div className="p-6 rounded-2xl bg-gradient-to-br from-[#F4F8FC] to-[#EBF7FD] border border-[#168FF0]/30 text-center space-y-3">
+                    <div className="simulation-launch p-6 rounded-2xl border text-center space-y-3">
                       <Sparkles className="w-7 h-7 text-[#168FF0] mx-auto" />
                       <h5 className="font-display font-bold text-lg text-[#110045]">
                         Ready to Triage &ldquo;{sim.title}&rdquo;?

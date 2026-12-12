@@ -21,6 +21,7 @@ import {
   ArrowLeft,
   Link2,
   AlertCircle,
+  Activity,
 } from 'lucide-react';
 import {
   DIAGNOSTIC_QUESTIONS,
@@ -138,34 +139,37 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
   };
 
   const BackBar = ({ badge, title }: { badge: string; title: string }) => (
-    <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-      <div>
+    <header className="workspace-header">
+      <div className="workspace-header-copy">
         <button
           onClick={() => onNavigate('home')}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#168FF0] hover:text-[#110045] mb-2 cursor-pointer"
+          className="workspace-back-link"
         >
-          <ArrowLeft className="w-3.5 h-3.5" /> Back to Vivoki Flagship Home
+          <ArrowLeft className="w-3.5 h-3.5" /> Vivoki home
         </button>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="px-3 py-1 rounded-full bg-[#EBF7FD] text-[#168FF0] text-xs font-bold uppercase tracking-wider">
-            {badge}
-          </span>
-          <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#110045]">{title}</h1>
-        </div>
+        <span className="workspace-kicker">{badge}</span>
+        <h1>{title}</h1>
       </div>
-    </div>
+      <div className="workspace-status" aria-label="Platform status">
+        <span className="workspace-status-mark"><Activity className="w-4 h-4" /></span>
+        <span>
+          <strong>Capability workspace</strong>
+          <small>Evidence saved continuously</small>
+        </span>
+      </div>
+    </header>
   );
 
   /* ===================== /assessment ===================== */
   if (route === 'assessment') {
     const q = DIAGNOSTIC_QUESTIONS[assessIdx];
     return (
-      <div className="pt-28 pb-20 min-h-screen bg-[#FAFCFF]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <div className="workspace-shell pt-28 pb-20 min-h-screen">
+        <div className="workspace-container max-w-4xl mx-auto px-4 sm:px-6">
           <BackBar badge="Fair Test Diagnostic Engine" title="AI Readiness Assessment Workspace" />
 
           {/* Fair Test Telemetry Bar */}
-          <div className="mb-6 p-4 rounded-2xl bg-[#0B1536] text-white flex flex-wrap items-center justify-between gap-3">
+          <div className="workspace-telemetry mb-6 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>Fair Test Active • Copy-Paste Lock Enabled • Auto-Saved</span>
@@ -179,7 +183,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
           </div>
 
           {assessDone ? (
-            <div className="rounded-3xl bg-white border border-[#E2E8F0] p-8 shadow-xl space-y-6 text-center">
+            <div className="workspace-panel workspace-completion rounded-3xl bg-white border border-[#E2E8F0] p-8 space-y-6 text-center">
               <Award className="w-12 h-12 text-[#168FF0] mx-auto" />
               <h2 className="font-display text-3xl font-extrabold text-[#110045]">
                 Diagnostic Preview Complete — Proficient Band!
@@ -204,7 +208,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
               </div>
             </div>
           ) : (
-            <div className="rounded-3xl bg-white border border-[#E2E8F0] p-6 sm:p-8 shadow-lg space-y-6">
+            <div className="workspace-panel workspace-question rounded-3xl bg-white border border-[#E2E8F0] p-6 sm:p-8 space-y-6">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold text-[#168FF0]">{q.domain}</span>
                 <span className="text-xs font-semibold text-[#626B94]">{q.mode}</span>
@@ -290,14 +294,14 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
   if (route === 'learn') {
     const bq = blitzQuestions[blitzIdx % blitzQuestions.length];
     return (
-      <div className="pt-28 pb-20 min-h-screen bg-[#FAFCFF]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="workspace-shell pt-28 pb-20 min-h-screen">
+        <div className="workspace-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BackBar badge="Workforce Curriculum • Maya & Alex" title="Learn, Practice & AI Voice Tutor" />
 
           <div className="grid lg:grid-cols-12 gap-7">
             {/* Story Curriculum + Modules */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="rounded-3xl bg-white border border-[#E2E8F0] p-6 sm:p-8 shadow-sm space-y-4">
+              <div className="workspace-panel rounded-3xl bg-white border border-[#E2E8F0] p-6 sm:p-8 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="px-3 py-1 rounded-full bg-[#FFF5E6] text-[#9A4B1A] text-xs font-bold">
                     Story Lesson • 10-Minute Read
@@ -330,7 +334,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
               </div>
 
               {/* Rapid Fire Blitz */}
-              <div className="rounded-3xl bg-[#110045] text-white p-6 sm:p-8 shadow-xl space-y-4">
+              <div className="workspace-command rounded-3xl p-6 sm:p-8 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <Zap className="w-5 h-5 text-[#02B7EB]" />
@@ -346,7 +350,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
 
                 {!blitzActive ? (
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                    <p className="text-sm text-sky-200">
+                    <p className="text-sm text-[#51647f]">
                       Test split-second AI judgment under clock pressure and earn +50 XP.
                     </p>
                     <button
@@ -356,7 +360,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
                         setBlitzIdx(0);
                         setBlitzActive(true);
                       }}
-                      className="px-5 py-2.5 rounded-full bg-[#02B7EB] text-[#0A1128] font-bold text-sm hover:bg-[#38BDF8] cursor-pointer"
+                      className="workspace-primary-button px-5 py-2.5 rounded-full font-bold text-sm cursor-pointer"
                     >
                       Start 30s Blitz →
                     </button>
@@ -375,7 +379,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
                             }
                             setBlitzIdx((idx) => idx + 1);
                           }}
-                          className="p-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-left text-sm font-medium cursor-pointer"
+                          className="workspace-choice p-3.5 rounded-xl text-left text-sm font-medium cursor-pointer"
                         >
                           {opt}
                         </button>
@@ -387,7 +391,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
             </div>
 
             {/* Right Interactive AI Tutor */}
-            <div className="lg:col-span-5 rounded-3xl bg-white border border-[#E2E8F0] p-6 shadow-sm flex flex-col h-[540px]">
+            <div className="workspace-panel lg:col-span-5 rounded-3xl bg-white border border-[#E2E8F0] p-6 flex flex-col h-[540px]">
               <div className="flex items-center gap-3 pb-4 border-b border-[#E2E8F0]">
                 <img
                   src="/images/ai-tutor-voice.jpg"
@@ -442,8 +446,8 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
   if (route === 'verify') {
     const shareUrl = `https://vivoki.ai/verify/${certQuery.trim() || SAMPLE_CERTIFICATE.id}`;
     return (
-      <div className="pt-28 pb-20 min-h-screen bg-[#FAFCFF]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <div className="workspace-shell pt-28 pb-20 min-h-screen">
+        <div className="workspace-container max-w-5xl mx-auto px-4 sm:px-6">
           <BackBar badge="Public Certificate Registry" title="Verify Vivoki Credential" />
 
           {/* Lookup Search Bar */}
@@ -473,7 +477,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
           </form>
 
           {certVerified ? (
-            <div className="rounded-3xl bg-white border-2 border-[#168FF0]/30 p-8 sm:p-10 shadow-xl space-y-6">
+            <div className="workspace-panel credential-sheet rounded-3xl bg-white border-2 border-[#168FF0]/30 p-8 sm:p-10 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
                 <div>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
@@ -556,8 +560,8 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
   /* ===================== /integrity ===================== */
   if (route === 'integrity') {
     return (
-      <div className="pt-28 pb-20 min-h-screen bg-[#FAFCFF]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+      <div className="workspace-shell pt-28 pb-20 min-h-screen">
+        <div className="workspace-container max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
           <BackBar badge="Standards & Research" title="Academic & Evaluation Integrity Architecture" />
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -583,7 +587,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
                 desc: 'Deterministic verification assigns Accept, Review, or Review Flag status prior to issuing a public ID.',
               },
             ].map((s) => (
-              <div key={s.num} className="p-6 rounded-3xl bg-white border border-[#E2E8F0] shadow-sm space-y-2.5">
+              <div key={s.num} className="workspace-panel integrity-stage p-6 rounded-3xl bg-white border border-[#E2E8F0] space-y-2.5">
                 <span className="inline-flex px-2.5 py-1 rounded-lg bg-[#110045] text-white font-mono text-xs font-bold">
                   STAGE {s.num}
                 </span>
@@ -593,7 +597,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
             ))}
           </div>
 
-          <div className="rounded-3xl bg-white border border-[#E2E8F0] p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-start">
+          <div className="workspace-panel rounded-3xl bg-white border border-[#E2E8F0] p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-6 space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-[#168FF0]">8-Parameter Transparency</span>
               <h3 className="font-display text-2xl font-extrabold text-[#110045]">
@@ -660,12 +664,12 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
   if (route === 'organization' || route === 'org-hr' || route === 'org-employee') {
     const viewMode = route === 'org-employee' ? 'employee' : 'hr';
     return (
-      <div className="pt-28 pb-20 min-h-screen bg-[#FAFCFF]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="workspace-shell pt-28 pb-20 min-h-screen">
+        <div className="workspace-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <BackBar badge="LIVE SANDBOX • XYZ TECHNOLOGIES" title="Enterprise & Workforce Sandbox Portal" />
 
           {/* Sandbox Role Switcher */}
-          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#E2E8F0]">
+          <div className="workspace-switcher flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#E2E8F0]">
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => onNavigate('org-hr')}
@@ -703,7 +707,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
                   { label: 'Avg. Readiness Score', value: `${ORG_SANDBOX_DATA.avgReadinessScore} / 100`, sub: 'Proficient Band' },
                   { label: 'AI Credits Remaining', value: ORG_SANDBOX_DATA.aiCreditsRemaining.toLocaleString(), sub: 'Simulations & Voice Tutor' },
                 ].map((k) => (
-                  <div key={k.label} className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-sm">
+                  <div key={k.label} className="workspace-panel metric-card p-6 rounded-2xl bg-white border border-[#E2E8F0]">
                     <p className="text-xs font-semibold text-[#626B94]">{k.label}</p>
                     <p className="font-display text-3xl font-extrabold text-[#110045] mt-1">{k.value}</p>
                     <p className="text-xs text-[#059669] font-semibold mt-1">{k.sub}</p>
@@ -712,7 +716,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
               </div>
 
               <div className="grid lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-7 p-6 rounded-3xl bg-white border border-[#E2E8F0] space-y-5">
+                <div className="workspace-panel lg:col-span-7 p-6 rounded-3xl bg-white border border-[#E2E8F0] space-y-5">
                   <h3 className="font-display font-bold text-lg text-[#110045]">
                     4-Domain Organizational Capability &amp; Readiness Distribution
                   </h3>
@@ -749,12 +753,12 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
                 </div>
 
                 {/* Magic Link Invite Panel */}
-                <div className="lg:col-span-5 p-6 rounded-3xl bg-[#110045] text-white space-y-4">
+                <div className="workspace-command lg:col-span-5 p-6 rounded-3xl space-y-4">
                   <div className="flex items-center gap-2">
                     <Link2 className="w-5 h-5 text-[#02B7EB]" />
                     <h3 className="font-display font-bold text-lg">Magic Link Cohort Invites</h3>
                   </div>
-                  <p className="text-xs text-sky-200 leading-relaxed">
+                  <p className="text-xs text-[#51647f] leading-relaxed">
                     Provision zero-friction diagnostic &amp; simulation seats for any team member.
                   </p>
                   <form
@@ -772,11 +776,11 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
                       value={inviteEmail}
                       onChange={(e) => setInviteEmail(e.target.value)}
                       placeholder="colleague@xyztech.io"
-                      className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder:text-sky-200/60 focus:outline-none"
+                      className="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-[#cbd9ea] text-sm text-[#10223f] placeholder:text-[#718096] focus:outline-none"
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2.5 rounded-xl bg-[#02B7EB] text-[#0A1128] font-bold text-xs hover:bg-[#38BDF8] cursor-pointer"
+                      className="workspace-primary-button px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer"
                     >
                       Send Link
                     </button>
@@ -785,10 +789,10 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
                     {invitedList.map((email) => (
                       <div
                         key={email}
-                        className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/8 text-xs font-mono"
+                        className="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-[#d9e4f2] text-xs font-mono"
                       >
                         <span>{email}</span>
-                        <span className="text-emerald-300">Invite Active</span>
+                        <span className="text-emerald-700">Invite Active</span>
                       </div>
                     ))}
                   </div>
@@ -797,7 +801,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
             </div>
           ) : (
             <div className="grid lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-[#E2E8F0] space-y-6">
+              <div className="workspace-panel lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-[#E2E8F0] space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <span className="text-xs font-bold text-[#168FF0] uppercase">Employee Talent Workspace</span>
@@ -847,14 +851,14 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
                 </div>
               </div>
 
-              <div className="lg:col-span-5 p-6 rounded-3xl bg-[#0B1536] text-white space-y-4">
+              <div className="workspace-scorecard lg:col-span-5 p-6 rounded-3xl space-y-4">
                 <Sparkles className="w-6 h-6 text-[#02B7EB]" />
                 <h3 className="font-display font-bold text-xl">Personalized Track B Readiness</h3>
-                <p className="font-display text-5xl font-extrabold text-[#38BDF8]">
+                <p className="font-display text-5xl font-extrabold text-[#1268E8]">
                   {ORG_SANDBOX_DATA.learnerDemo.readiness}
-                  <span className="text-lg text-slate-300 font-normal"> / 100</span>
+                  <span className="text-lg text-[#708096] font-normal"> / 100</span>
                 </p>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#51647f] leading-relaxed">
                   Alex Chen completed Foundations &amp; Functional AI with top-quartile scores. Recommended next
                   assignment: <strong>S-SEC Prompt Injection &amp; ZDR Guardrails</strong>.
                 </p>
@@ -869,8 +873,8 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
   /* ===================== /organization/guide ===================== */
   if (route === 'org-guide') {
     return (
-      <div className="pt-28 pb-20 min-h-screen bg-[#FAFCFF]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+      <div className="workspace-shell pt-28 pb-20 min-h-screen">
+        <div className="workspace-container max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
           <BackBar badge="IMS Global LTI 1.3 Advantage" title="LMS, Moodle, Canvas & Google Classroom Guide" />
 
           <div className="grid sm:grid-cols-4 gap-3">
@@ -883,7 +887,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
             )}
           </div>
 
-          <div className="rounded-3xl bg-white border border-[#E2E8F0] p-6 sm:p-8 space-y-4">
+          <div className="workspace-panel rounded-3xl bg-white border border-[#E2E8F0] p-6 sm:p-8 space-y-4">
             <h2 className="font-display font-bold text-xl text-[#110045]">Production LTI 1.3 Endpoints</h2>
             <div className="space-y-2.5">
               {LTI_ENDPOINTS.map((ep) => (
@@ -907,7 +911,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white border border-[#E2E8F0] p-6 sm:p-8 space-y-5">
+          <div className="workspace-panel rounded-3xl bg-white border border-[#E2E8F0] p-6 sm:p-8 space-y-5">
             <div className="flex flex-wrap gap-2">
               {[
                 { id: 'moodle' as const, label: 'Moodle LMS (3.11+ / 4.0–4.5)' },
@@ -956,13 +960,13 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
 
   /* ===================== /privacy & /terms ===================== */
   return (
-    <div className="pt-28 pb-20 min-h-screen bg-[#FAFCFF]">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
+    <div className="workspace-shell pt-28 pb-20 min-h-screen">
+      <div className="workspace-container max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
         <BackBar
           badge="Governance & Legal • Version 2.0"
           title={route === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions'}
         />
-        <div className="rounded-3xl bg-white border border-[#E2E8F0] p-8 space-y-4 text-sm text-[#110045] leading-relaxed">
+        <div className="workspace-panel rounded-3xl bg-white border border-[#E2E8F0] p-8 space-y-4 text-sm text-[#110045] leading-relaxed">
           <p className="text-xs font-mono text-[#626B94]">
             Operated by Vivoki Inc. • Effective Date: November 9, 2026 • Contact: support@vivoki.ai
           </p>
