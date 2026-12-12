@@ -111,8 +111,8 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
           <nav className="hidden xl:flex items-center gap-1">
             {[
               { label: 'Platform', action: () => go('platform'), active: activeRoute === 'platform' },
-              { label: 'Pillars', action: () => go('home', 'domains'), active: false },
-              { label: 'How It Works', action: () => go('home', 'how-it-works'), active: false },
+              { label: 'Pillars', action: () => go('platform', 'pillars'), active: false },
+              { label: 'How It Works', action: () => go('platform', 'how'), active: false },
               { label: 'Simulations', badge: '95', action: () => go('simulations'), active: activeRoute === 'simulations' },
               { label: 'Curriculum', action: () => go('learn'), active: activeRoute === 'learn' },
               {
@@ -122,7 +122,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                 active: activeRoute === 'org-hr' || activeRoute === 'org-employee' || activeRoute === 'organization',
               },
               { label: 'Verify ID', action: () => go('verify'), active: activeRoute === 'verify' },
-              { label: 'Pricing', action: () => go('home', 'pricing'), active: false },
+              { label: 'Pricing', action: () => go('platform', 'pricing'), active: false },
             ].map((item) => (
               <button
                 key={item.label}
@@ -244,10 +244,10 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                   </div>
                   <div className="nav-drawer-grid">
                     {[
-                      { label: 'Strategic pillars', meta: '4 capability domains', icon: Layers, onClick: () => go('home', 'domains') },
+                      { label: 'Strategic pillars', meta: '4 capability domains', icon: Layers, onClick: () => go('platform', 'pillars') },
                       { label: 'Workforce curriculum', meta: 'Learn by role', icon: BookOpen, onClick: () => go('learn') },
                       { label: 'Verify credential', meta: 'Public evidence', icon: Award, onClick: () => go('verify') },
-                      { label: 'How it works', meta: 'From test to proof', icon: PlayCircle, onClick: () => go('home', 'how-it-works') },
+                      { label: 'How it works', meta: 'From test to proof', icon: PlayCircle, onClick: () => go('platform', 'how') },
                     ].map((item) => (
                       <button key={item.label} onClick={item.onClick} className="nav-drawer-tile">
                         <item.icon className="w-4 h-4" />
@@ -274,7 +274,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                       <small>Fair testing, transparent scoring and human appeals.</small>
                       <span className="nav-drawer-evidence-meta">METHOD 01</span>
                     </button>
-                    <button onClick={() => go('home', 'ai-paradox')}>
+                    <button onClick={() => go('platform', 'need')}>
                       <span className="nav-drawer-evidence-top">
                         <span className="nav-drawer-index-icon"><BarChart3 className="w-4 h-4" /></span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -318,7 +318,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                 </section>
 
                 <div className="nav-drawer-utility">
-                  <button onClick={() => go('home', 'faq')}><HelpCircle className="w-4 h-4" /> Common questions</button>
+                  <button onClick={() => go('platform', 'faq')}><HelpCircle className="w-4 h-4" /> Common questions</button>
                   <button
                     onClick={() => {
                       setDrawerOpen(false);
