@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowRight, Check, CirclePlay, Fingerprint, LockKeyhole, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, CirclePlay, Fingerprint, LockKeyhole, ShieldCheck } from 'lucide-react';
 import type { ActiveRoute } from './HeaderNav';
 
 interface PremiumHeroProps {
@@ -16,14 +16,18 @@ export const PremiumHero: React.FC<PremiumHeroProps> = ({ onNavigate, onOpenDemo
   return (
     <section className="bg-white px-3 pb-0 pt-24 text-[#0a1230] sm:px-6 sm:pt-28">
       <div className="relative mx-auto min-h-[820px] max-w-[1600px] overflow-hidden rounded-[28px] border border-[#d5deea] sm:min-h-[900px] sm:rounded-[38px]">
-        <motion.img
-          src="/images/capability-landscape.png"
-          alt="A tactile landscape of layered materials representing workforce capability"
+        <motion.div
           style={{ y: imageY, scale: imageScale }}
-          animate={{ x: [0, -24, 16, 0], y: [0, -7, 5, 0], rotate: [0, 0.18, -0.12, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+          className="absolute inset-0 will-change-transform"
+        >
+          <motion.img
+            src="/images/capability-landscape.png"
+            alt="A tactile landscape of layered materials representing workforce capability"
+            animate={{ x: [0, -24, 16, 0], y: [0, -7, 5, 0], rotate: [0, 0.18, -0.12, 0] }}
+            transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+            className="h-full w-full object-cover will-change-transform"
+          />
+        </motion.div>
         <div className="river-shimmer absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-b from-white/94 via-white/76 to-white/5" />
         <div className="absolute inset-x-0 top-0 h-px bg-white" />
@@ -44,9 +48,8 @@ export const PremiumHero: React.FC<PremiumHeroProps> = ({ onNavigate, onOpenDemo
 
         <motion.div initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:.35,duration:.65}} className="absolute inset-x-4 bottom-4 z-10 grid overflow-hidden rounded-[22px] border border-white/60 bg-white/82 shadow-[0_18px_60px_rgba(14,45,76,.14)] backdrop-blur-xl sm:inset-x-8 sm:bottom-8 md:grid-cols-[1.35fr_repeat(3,1fr)]">
           <div className="border-b border-[#dce4ed] p-5 md:border-b-0 md:border-r sm:p-6"><p className="text-[9px] font-black uppercase tracking-[.18em] text-[#1268e8]">What Vivoki proves</p><p className="mt-2 max-w-sm text-sm font-bold leading-5">Can this person use AI effectively, safely, and responsibly in the work they actually do?</p></div>
-          {[['40','workplace decisions'],['8','transparent scoring lenses'],['95','role-based simulations']].map(item=><div key={item[1]} className="border-b border-[#dce4ed] p-5 last:border-0 md:border-b-0 md:border-r md:last:border-r-0 sm:p-6"><b className="text-3xl tracking-tight">{item[0]}</b><p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-[#718198]">{item[1]}</p></div>)}
+          {[['40','workplace decisions'],['8','transparent scoring lenses'],['75+','role-based simulations']].map(item=><div key={item[1]} className="border-b border-[#dce4ed] p-5 last:border-0 md:border-b-0 md:border-r md:last:border-r-0 sm:p-6"><b className="text-3xl tracking-tight">{item[0]}</b><p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-[#718198]">{item[1]}</p></div>)}
         </motion.div>
-        <button onClick={()=>onNavigate('home','ai-paradox')} aria-label="Continue to the problem" className="absolute bottom-40 left-1/2 z-10 hidden h-11 w-11 -translate-x-1/2 place-items-center rounded-full border border-white/60 bg-white/70 backdrop-blur md:grid cursor-pointer"><ArrowDown className="h-4 w-4 animate-bounce"/></button>
       </div>
 
       <div className="mx-auto grid max-w-[1500px] border-x border-b border-[#d8e1ec] bg-white sm:grid-cols-2 lg:grid-cols-4">

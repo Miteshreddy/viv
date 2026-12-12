@@ -38,7 +38,7 @@ export const VivokiLogo: React.FC<LogoProps> = ({ variant = 'light', size = 'md'
           Vivoki
         </span>
         <span className={`font-sans font-bold uppercase tracking-[0.14em] mt-1 leading-none ${subSize} ${subColor}`}>
-          Capability Intelligence
+          by IWIL Ignite
         </span>
       </div>
     </div>
