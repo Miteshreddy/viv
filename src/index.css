@@ -161,7 +161,7 @@
     );
   background-size: 240% 100%;
   mix-blend-mode: soft-light;
-  animation: river-light-pass 11s ease-in-out infinite;
+  animation: river-light-pass 5.5s ease-in-out infinite;
 }
 
 @keyframes river-light-pass {
@@ -242,6 +242,40 @@
     animation-timeline: view();
     animation-range: entry 0% entry 22%;
   }
+
+  .principle-item {
+    animation: editorial-item-arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 32%;
+  }
+
+  .principle-item:nth-child(2) {
+    animation-range: entry 7% entry 39%;
+  }
+
+  .principle-item:nth-child(3) {
+    animation-range: entry 14% entry 46%;
+  }
+
+  .readiness-fill {
+    animation: readiness-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+
+  .pricing-plan {
+    animation: editorial-item-arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 34%;
+  }
+
+  .pricing-plan:nth-child(2) {
+    animation-range: entry 7% entry 41%;
+  }
+
+  .pricing-plan:nth-child(3) {
+    animation-range: entry 14% entry 48%;
+  }
 }
 
 @keyframes section-arrive {
@@ -266,6 +300,22 @@
   }
 }
 
+@keyframes editorial-item-arrive {
+  from {
+    opacity: 1;
+    transform: translateY(34px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes readiness-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 .premium-home article,
 .premium-home button {
   -webkit-tap-highlight-color: transparent;
@@ -273,6 +323,98 @@
 
 .premium-home article {
   transition: transform 320ms cubic-bezier(.2,.8,.2,1), box-shadow 320ms ease, border-color 320ms ease;
+}
+
+.premium-home h2 {
+  text-wrap: balance;
+}
+
+.premium-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.premium-kicker::after {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+  transform-origin: left;
+}
+
+.principle-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.principle-item::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #1268e8;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms cubic-bezier(.2,.8,.2,1);
+}
+
+.principle-item:hover::after {
+  transform: scaleX(1);
+}
+
+.domain-tab {
+  transition: transform 280ms cubic-bezier(.2,.8,.2,1), border-color 280ms ease, background 280ms ease, box-shadow 280ms ease;
+}
+
+.simulation-card {
+  animation: simulation-breathe 6.5s ease-in-out infinite;
+}
+
+.deadline-pulse {
+  animation: deadline-pulse 2.2s ease-in-out infinite;
+}
+
+.enterprise-metric {
+  transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.enterprise-metric:hover {
+  transform: translateY(-4px);
+  border-color: #a9c4e8;
+  box-shadow: 0 14px 34px rgba(30, 68, 120, 0.08);
+}
+
+.readiness-fill {
+  transform-origin: left;
+}
+
+.pricing-plan {
+  will-change: transform, opacity;
+}
+
+.section-cta {
+  background-image:
+    radial-gradient(circle at 84% 20%, rgba(255,255,255,.9), transparent 28%),
+    linear-gradient(110deg, #eaf2ff, #f7fbff, #e5f0ff);
+  background-size: 100% 100%, 180% 180%;
+  animation: cta-surface 8s ease-in-out infinite;
+}
+
+@keyframes simulation-breathe {
+  0%, 100% { transform: translateY(0); box-shadow: 0 24px 80px rgba(30,68,120,.08); }
+  50% { transform: translateY(-6px); box-shadow: 0 34px 90px rgba(30,68,120,.13); }
+}
+
+@keyframes deadline-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(168,75,34,0); }
+  50% { box-shadow: 0 0 0 5px rgba(168,75,34,.08); }
+}
+
+@keyframes cta-surface {
+  0%, 100% { background-position: 0 0, 0% 50%; }
+  50% { background-position: 0 0, 100% 50%; }
 }
 
 @media (hover: hover) {

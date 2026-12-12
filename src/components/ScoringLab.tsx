@@ -7,7 +7,7 @@ export const ScoringLab: React.FC = () => {
   const [active, setActive] = useState(0);
   const item = EIGHT_SCORING_PARAMETERS[active];
   return (
-    <section className="border-b border-[#dbe3ee] bg-[#f7f9fc] px-5 py-24 sm:px-10 sm:py-36">
+    <section className="section-scoring border-b border-[#dbe3ee] bg-[#f7f9fc] px-5 py-24 sm:px-10 sm:py-36">
       <div className="mx-auto max-w-[1400px]">
         <div className="grid gap-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-24">
           <div className="lg:sticky lg:top-28 lg:self-start">

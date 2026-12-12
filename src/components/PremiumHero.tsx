@@ -20,8 +20,8 @@ export const PremiumHero: React.FC<PremiumHeroProps> = ({ onNavigate, onOpenDemo
           src="/images/capability-landscape.png"
           alt="A tactile landscape of layered materials representing workforce capability"
           style={{ y: imageY, scale: imageScale }}
-          animate={{ x: [0, -12, 8, 0], rotate: [0, 0.12, -0.08, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+          animate={{ x: [0, -24, 16, 0], y: [0, -7, 5, 0], rotate: [0, 0.18, -0.12, 0] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="river-shimmer absolute inset-0" />
