@@ -23,6 +23,7 @@ import { VivokiLogo } from './VivokiBrand';
 
 export type ActiveRoute =
   | 'home'
+  | 'platform'
   | 'simulations'
   | 'learn'
   | 'verify'
@@ -109,6 +110,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
           {/* Desktop Navigation — visible from xl+ so 768px–1279px stays crisp with zero clipping */}
           <nav className="hidden xl:flex items-center gap-1">
             {[
+              { label: 'Platform', action: () => go('platform'), active: activeRoute === 'platform' },
               { label: 'Pillars', action: () => go('home', 'domains'), active: false },
               { label: 'How It Works', action: () => go('home', 'how-it-works'), active: false },
               { label: 'Simulations', badge: '95', action: () => go('simulations'), active: activeRoute === 'simulations' },

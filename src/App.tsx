@@ -4,6 +4,7 @@ import { SimulationsExplorer } from './components/SimulationsExplorer';
 import { WorkspaceViews } from './components/WorkspaceViews';
 import { SupportAndModals } from './components/SupportAndModals';
 import { PremiumHome } from './components/PremiumHome';
+import { PlatformPage } from './components/PlatformPage';
 
 export function App() {
   const [activeRoute, setActiveRoute] = useState<ActiveRoute>('home');
@@ -37,6 +38,12 @@ export function App() {
       <main className="flex-1">
         {activeRoute === 'home' ? (
           <PremiumHome
+            onNavigate={handleNavigate}
+            onOpenDemo={() => setDemoModalOpen(true)}
+            onOpenAuth={(mode) => setAuthModal(mode)}
+          />
+        ) : activeRoute === 'platform' ? (
+          <PlatformPage
             onNavigate={handleNavigate}
             onOpenDemo={() => setDemoModalOpen(true)}
             onOpenAuth={(mode) => setAuthModal(mode)}
