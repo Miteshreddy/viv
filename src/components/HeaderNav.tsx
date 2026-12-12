@@ -262,16 +262,24 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                     <span>03</span>
                     <p>Standards &amp; evidence</p>
                   </div>
-                  <div className="nav-drawer-index">
+                  <div className="nav-drawer-evidence-grid">
                     <button onClick={() => go('integrity')}>
-                      <span className="nav-drawer-index-icon"><ShieldCheck className="w-4 h-4" /></span>
-                      <span><strong>Academic integrity</strong><small>Fair testing, scoring and appeals</small></span>
-                      <span className="nav-drawer-index-number">A</span>
+                      <span className="nav-drawer-evidence-top">
+                        <span className="nav-drawer-index-icon"><ShieldCheck className="w-4 h-4" /></span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </span>
+                      <strong>Assessment integrity</strong>
+                      <small>Fair testing, transparent scoring and human appeals.</small>
+                      <span className="nav-drawer-evidence-meta">METHOD 01</span>
                     </button>
                     <button onClick={() => go('home', 'ai-paradox')}>
-                      <span className="nav-drawer-index-icon"><BarChart3 className="w-4 h-4" /></span>
-                      <span><strong>Workplace reality data</strong><small>The evidence behind the capability gap</small></span>
-                      <span className="nav-drawer-index-number">B</span>
+                      <span className="nav-drawer-evidence-top">
+                        <span className="nav-drawer-index-icon"><BarChart3 className="w-4 h-4" /></span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </span>
+                      <strong>Workplace reality</strong>
+                      <small>The evidence behind the gap between adoption and capability.</small>
+                      <span className="nav-drawer-evidence-meta">RESEARCH 02</span>
                     </button>
                   </div>
                 </section>
@@ -285,19 +293,23 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
                     <div className="nav-drawer-enterprise-intro">
                       <Building2 className="w-5 h-5" />
                       <div>
-                        <strong>Deploy capability at workforce scale.</strong>
-                        <p>Benchmarks, cohorts, LMS delivery and verified outcomes.</p>
+                        <small>Vivoki for teams</small>
+                        <strong>See readiness clearly. Fund the right intervention.</strong>
+                        <p>Benchmarks, cohorts, LMS delivery and verifiable outcomes in one operating view.</p>
                       </div>
                     </div>
                     <div className="nav-drawer-enterprise-links">
                       <button onClick={() => go('organization')}>
-                        Organization portal <ChevronRight className="w-4 h-4" />
+                        <span><strong>Organization portal</strong><small>Deployment overview</small></span>
+                        <ChevronRight className="w-4 h-4" />
                       </button>
                       <button onClick={() => go('org-hr')}>
-                        Live workforce sandbox <span>DEMO</span>
+                        <span><strong>Workforce sandbox</strong><small>Explore the HR command view</small></span>
+                        <em>LIVE</em>
                       </button>
                       <button onClick={() => go('org-guide')}>
-                        LMS integration guide <GraduationCap className="w-4 h-4" />
+                        <span><strong>LMS integration</strong><small>LTI 1.3 implementation guide</small></span>
+                        <GraduationCap className="w-4 h-4" />
                       </button>
                     </div>
                   </div>

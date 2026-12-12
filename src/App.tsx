@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { HeaderNav, type ActiveRoute } from './components/HeaderNav';
 import { SimulationsExplorer } from './components/SimulationsExplorer';
 import { WorkspaceViews } from './components/WorkspaceViews';
-import { FaqAndFooter, SupportAndModals } from './components/SupportAndModals';
+import { SupportAndModals } from './components/SupportAndModals';
 import { PremiumHome } from './components/PremiumHome';
 
 export function App() {
@@ -47,10 +47,6 @@ export function App() {
           <WorkspaceViews route={activeRoute} onNavigate={handleNavigate} />
         )}
       </main>
-
-      {activeRoute !== 'home' && (
-        <FaqAndFooter onNavigate={handleNavigate} onOpenCookies={() => setCookieModalOpen(true)} />
-      )}
 
       <SupportAndModals
         onNavigate={handleNavigate}

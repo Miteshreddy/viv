@@ -21,7 +21,7 @@ import {
   ArrowLeft,
   Link2,
   AlertCircle,
-  Activity,
+  ArrowUpRight,
 } from 'lucide-react';
 import {
   DIAGNOSTIC_QUESTIONS,
@@ -138,33 +138,113 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
     setTutorMessages((prev) => [...prev, { role: 'user', text: q }, { role: 'tutor', text: reply }]);
   };
 
-  const BackBar = ({ badge, title }: { badge: string; title: string }) => (
-    <header className="workspace-header">
-      <div className="workspace-header-copy">
-        <button
-          onClick={() => onNavigate('home')}
-          className="workspace-back-link"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" /> Vivoki home
-        </button>
-        <span className="workspace-kicker">{badge}</span>
-        <h1>{title}</h1>
-      </div>
-      <div className="workspace-status" aria-label="Platform status">
-        <span className="workspace-status-mark"><Activity className="w-4 h-4" /></span>
-        <span>
-          <strong>Capability workspace</strong>
-          <small>Evidence saved continuously</small>
-        </span>
-      </div>
-    </header>
-  );
+  const routeMeta: Record<string, { index: string; eyebrow: string; description: string }> = {
+    assessment: {
+      index: '01',
+      eyebrow: 'Diagnose',
+      description: 'A controlled decision environment that measures how you apply AI judgment—not what you can memorize.',
+    },
+    learn: {
+      index: '02',
+      eyebrow: 'Build',
+      description: 'Role-relevant learning, timed judgment drills and coaching designed around the gaps your evidence reveals.',
+    },
+    verify: {
+      index: '04',
+      eyebrow: 'Prove',
+      description: 'Inspect a public, portable record of assessed capability and the integrity evidence behind it.',
+    },
+    integrity: {
+      index: '05',
+      eyebrow: 'Evidence',
+      description: 'The controls, scoring architecture and human review policy that make Vivoki evidence trustworthy.',
+    },
+    organization: {
+      index: '06',
+      eyebrow: 'Deploy',
+      description: 'Move from isolated training activity to a workforce-wide view of readiness, risk and capability.',
+    },
+    'org-hr': {
+      index: '06',
+      eyebrow: 'Deploy',
+      description: 'Move from isolated training activity to a workforce-wide view of readiness, risk and capability.',
+    },
+    'org-employee': {
+      index: '06',
+      eyebrow: 'Develop',
+      description: 'A focused employee workspace connecting assigned learning, practice and verified progress.',
+    },
+    'org-guide': {
+      index: '07',
+      eyebrow: 'Integrate',
+      description: 'Technical deployment guidance for secure roster sync, single sign-on and grade passback.',
+    },
+    privacy: {
+      index: '08',
+      eyebrow: 'Govern',
+      description: 'How Vivoki protects learner responses, organizational telemetry and assessment evidence.',
+    },
+    terms: {
+      index: '09',
+      eyebrow: 'Govern',
+      description: 'The operating terms for assessments, simulations, credentials and organizational use.',
+    },
+  };
+
+  const BackBar = ({ badge, title }: { badge: string; title: string }) => {
+    const meta = routeMeta[route] ?? routeMeta.privacy;
+    const navItems: Array<{ label: string; target: ActiveRoute; active: boolean }> = [
+      { label: 'Assessment', target: 'assessment', active: route === 'assessment' },
+      { label: 'Curriculum', target: 'learn', active: route === 'learn' },
+      { label: 'Simulations', target: 'simulations', active: false },
+      { label: 'Evidence', target: 'integrity', active: route === 'integrity' || route === 'verify' },
+      {
+        label: 'Organization',
+        target: 'org-hr',
+        active: route === 'organization' || route === 'org-hr' || route === 'org-employee' || route === 'org-guide',
+      },
+    ];
+
+    return (
+      <>
+        <header className="workspace-header">
+          <div className="workspace-header-copy">
+            <button onClick={() => onNavigate('home')} className="workspace-back-link">
+              <ArrowLeft className="w-3.5 h-3.5" /> Vivoki home
+            </button>
+            <div className="workspace-title-line">
+              <span className="workspace-page-index">{meta.index}</span>
+              <span className="workspace-kicker">{meta.eyebrow} / {badge}</span>
+            </div>
+            <h1>{title}</h1>
+            <p className="workspace-intro">{meta.description}</p>
+          </div>
+          <button className="workspace-header-action" onClick={() => onNavigate('assessment')}>
+            <span>Free diagnostic</span>
+            <strong>40 decisions · ~45 min</strong>
+            <ArrowUpRight className="w-4 h-4" />
+          </button>
+        </header>
+        <nav className="workspace-route-nav" aria-label="Vivoki product areas">
+          {navItems.map((item) => (
+            <button
+              key={item.label}
+              onClick={() => onNavigate(item.target)}
+              className={item.active ? 'is-active' : ''}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+      </>
+    );
+  };
 
   /* ===================== /assessment ===================== */
   if (route === 'assessment') {
     const q = DIAGNOSTIC_QUESTIONS[assessIdx];
     return (
-      <div className="workspace-shell pt-28 pb-20 min-h-screen">
+      <div className={`workspace-shell workspace-${route} pt-28 pb-20 min-h-screen`}>
         <div className="workspace-container max-w-4xl mx-auto px-4 sm:px-6">
           <BackBar badge="Fair Test Diagnostic Engine" title="AI Readiness Assessment Workspace" />
 
@@ -294,7 +374,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
   if (route === 'learn') {
     const bq = blitzQuestions[blitzIdx % blitzQuestions.length];
     return (
-      <div className="workspace-shell pt-28 pb-20 min-h-screen">
+      <div className={`workspace-shell workspace-${route} pt-28 pb-20 min-h-screen`}>
         <div className="workspace-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BackBar badge="Workforce Curriculum • Maya & Alex" title="Learn, Practice & AI Voice Tutor" />
 
@@ -446,7 +526,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
   if (route === 'verify') {
     const shareUrl = `https://vivoki.ai/verify/${certQuery.trim() || SAMPLE_CERTIFICATE.id}`;
     return (
-      <div className="workspace-shell pt-28 pb-20 min-h-screen">
+      <div className={`workspace-shell workspace-${route} pt-28 pb-20 min-h-screen`}>
         <div className="workspace-container max-w-5xl mx-auto px-4 sm:px-6">
           <BackBar badge="Public Certificate Registry" title="Verify Vivoki Credential" />
 
@@ -560,7 +640,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
   /* ===================== /integrity ===================== */
   if (route === 'integrity') {
     return (
-      <div className="workspace-shell pt-28 pb-20 min-h-screen">
+      <div className={`workspace-shell workspace-${route} pt-28 pb-20 min-h-screen`}>
         <div className="workspace-container max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
           <BackBar badge="Standards & Research" title="Academic & Evaluation Integrity Architecture" />
 
@@ -664,7 +744,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
   if (route === 'organization' || route === 'org-hr' || route === 'org-employee') {
     const viewMode = route === 'org-employee' ? 'employee' : 'hr';
     return (
-      <div className="workspace-shell pt-28 pb-20 min-h-screen">
+      <div className={`workspace-shell workspace-${route} pt-28 pb-20 min-h-screen`}>
         <div className="workspace-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <BackBar badge="LIVE SANDBOX • XYZ TECHNOLOGIES" title="Enterprise & Workforce Sandbox Portal" />
 
@@ -873,7 +953,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
   /* ===================== /organization/guide ===================== */
   if (route === 'org-guide') {
     return (
-      <div className="workspace-shell pt-28 pb-20 min-h-screen">
+      <div className={`workspace-shell workspace-${route} pt-28 pb-20 min-h-screen`}>
         <div className="workspace-container max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
           <BackBar badge="IMS Global LTI 1.3 Advantage" title="LMS, Moodle, Canvas & Google Classroom Guide" />
 
@@ -960,7 +1040,7 @@ export const WorkspaceViews: React.FC<WorkspaceViewProps> = ({ route, onNavigate
 
   /* ===================== /privacy & /terms ===================== */
   return (
-    <div className="workspace-shell pt-28 pb-20 min-h-screen">
+    <div className={`workspace-shell workspace-${route} pt-28 pb-20 min-h-screen`}>
       <div className="workspace-container max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
         <BackBar
           badge="Governance & Legal • Version 2.0"

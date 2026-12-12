@@ -16,6 +16,7 @@ import {
   RotateCcw,
   ArrowLeft,
   Activity,
+  ArrowUpRight,
 } from 'lucide-react';
 import { SIMULATION_SUITES } from '../data/vivokiData';
 import type { ActiveRoute } from './HeaderNav';
@@ -63,26 +64,59 @@ export const SimulationsExplorer: React.FC<SimulationsExplorerProps> = ({ onNavi
     <section className={`${fullPage ? 'simulation-shell pt-28 pb-20' : 'py-20 sm:py-24'} bg-white relative overflow-hidden`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {fullPage && (
-          <div className="simulation-pagebar">
-            <button onClick={() => onNavigate?.('home')} className="workspace-back-link">
-              <ArrowLeft className="w-3.5 h-3.5" /> Vivoki home
-            </button>
-            <span><Activity className="w-4 h-4" /> Live decision environment</span>
-          </div>
+          <>
+            <header className="workspace-header simulation-workspace-header">
+              <div className="workspace-header-copy">
+                <button onClick={() => onNavigate?.('home')} className="workspace-back-link">
+                  <ArrowLeft className="w-3.5 h-3.5" /> Vivoki home
+                </button>
+                <div className="workspace-title-line">
+                  <span className="workspace-page-index">03</span>
+                  <span className="workspace-kicker">Practice / 95 workplace decisions</span>
+                </div>
+                <h1>Workplace AI Inbox Simulations</h1>
+                <p className="workspace-intro">
+                  Make consequential role-based decisions inside realistic workplace inboxes and see the capability
+                  signals behind every choice.
+                </p>
+              </div>
+              <button className="workspace-header-action" onClick={() => onNavigate?.('assessment')}>
+                <span>Free diagnostic</span>
+                <strong>40 decisions · ~45 min</strong>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </header>
+            <nav className="workspace-route-nav" aria-label="Vivoki product areas">
+              <button onClick={() => onNavigate?.('assessment')}>Assessment</button>
+              <button onClick={() => onNavigate?.('learn')}>Curriculum</button>
+              <button className="is-active">Simulations</button>
+              <button onClick={() => onNavigate?.('integrity')}>Evidence</button>
+              <button onClick={() => onNavigate?.('org-hr')}>Organization</button>
+            </nav>
+          </>
         )}
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div>
-            <span className="workspace-kicker inline-flex items-center gap-2">
-              <Inbox className="w-3.5 h-3.5" /> 6 Department Packs • 19 Specializations • 95 Live Scenarios
-            </span>
-            <h2 className="simulation-title font-display text-3xl sm:text-5xl font-extrabold text-[#110045] mt-3 tracking-tight">
-              Workplace AI Inbox Simulations
-            </h2>
-            <p className="text-[#626B94] mt-2 max-w-2xl">
-              Real email inbox triage evaluated across <strong>6 Behavioral Competencies</strong>. Spend 1 Simulation
-              Coin per interactive scenario or inspect every department role pack below.
-            </p>
+          <div className={fullPage ? 'simulation-context-line' : ''}>
+            {!fullPage && (
+              <>
+                <span className="workspace-kicker inline-flex items-center gap-2">
+                  <Inbox className="w-3.5 h-3.5" /> 6 Department Packs • 19 Specializations • 95 Live Scenarios
+                </span>
+                <h2 className="simulation-title font-display text-3xl sm:text-5xl font-extrabold text-[#110045] mt-3 tracking-tight">
+                  Workplace AI Inbox Simulations
+                </h2>
+                <p className="text-[#626B94] mt-2 max-w-2xl">
+                  Real email inbox triage evaluated across <strong>6 Behavioral Competencies</strong>. Spend 1 Simulation
+                  Coin per interactive scenario or inspect every department role pack below.
+                </p>
+              </>
+            )}
+            {fullPage && (
+              <span className="simulation-live-label">
+                <Activity className="w-4 h-4" /> Live decision environment · 6 departments · 19 role specializations
+              </span>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
