@@ -1451,3 +1451,5 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #168FF0;
 }
+
+@keyframes spin { to { transform: rotate(360deg); } }
