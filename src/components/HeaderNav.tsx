@@ -16,6 +16,12 @@ import {
   Lock,
   SlidersHorizontal,
   ArrowUpRight,
+  ChevronDown,
+  Cookie,
+  Compass,
+  Users,
+  BadgeCheck,
+  LayoutDashboard,
   BarChart3,
   KeyRound,
 } from 'lucide-react';
@@ -36,6 +42,48 @@ export type ActiveRoute =
   | 'privacy'
   | 'terms';
 
+
+type SubItem = { title: string; desc: string; icon: React.ElementType; tone: string; route: ActiveRoute; anchor?: string; tag?: string; featured?: boolean };
+type NavItem = { label: string; routes: ActiveRoute[]; route?: ActiveRoute; anchor?: string; icon?: React.ElementType; badge?: string; items?: SubItem[] };
+
+const NAV: NavItem[] = [
+  {
+    label: 'Platform',
+    routes: ['platform', 'assessment', 'learn', 'simulations', 'verify'],
+    items: [
+      { title: '4 Strategic Pillars', desc: 'AI Foundations, Functional AI, Compliance & Ethics, and Security & Risk.', icon: Layers, tone: 'bg-[#EAF2FF] text-[#1268E8]', route: 'assessment', anchor: 'a-score' },
+      { title: 'Platform Tour', desc: 'Every part of Vivoki in one place — test, learning and tools.', icon: Compass, tone: 'bg-[#EEEBFF] text-[#5B3DF5]', route: 'platform' },
+      { title: 'Workforce Curriculum', desc: 'Short role-based lessons and practical prompting tasks.', icon: BookOpen, tone: 'bg-[#E7F7EF] text-[#0F8A5F]', route: 'learn' },
+      { title: 'Workplace Simulations', desc: 'Practise on realistic work emails and see how your choices land.', icon: Sparkles, tone: 'bg-[#FBEAFB] text-[#C026D3]', route: 'simulations', tag: 'NEW' },
+      { title: 'Verify Credential', desc: 'Check any official Vivoki certificate online in seconds.', icon: BadgeCheck, tone: 'bg-[#F97316] text-white', route: 'verify', featured: true },
+    ],
+  },
+  {
+    label: "Who It's For",
+    routes: ['org-employee'],
+    items: [
+      { title: 'Individuals', desc: 'Take the free test, get your score and a shareable certificate.', icon: GraduationCap, tone: 'bg-[#EAF2FF] text-[#1268E8]', route: 'assessment' },
+      { title: 'Teams & Companies', desc: 'See where your whole team stands and what to train next.', icon: Users, tone: 'bg-[#EEEBFF] text-[#5B3DF5]', route: 'organization' },
+      { title: 'Universities & Educators', desc: 'Plug Vivoki into Moodle, Canvas or Google Classroom.', icon: Building2, tone: 'bg-[#E7F7EF] text-[#0F8A5F]', route: 'org-guide' },
+      { title: 'Employees', desc: 'Your personal dashboard, streak and learning plan.', icon: LayoutDashboard, tone: 'bg-[#FFF1E8] text-[#EA580C]', route: 'org-employee' },
+    ],
+  },
+  { label: 'How It Works', routes: [], route: 'assessment', anchor: 'a-how' },
+  { label: 'FAQ', routes: [], route: 'platform', anchor: 'hub-faq' },
+  {
+    label: 'Organizations',
+    routes: ['organization', 'org-hr', 'org-guide', 'integrity'],
+    icon: Building2,
+    badge: 'PORTAL',
+    items: [
+      { title: 'Team Dashboard', desc: 'Scores by department, groups and invites in one view.', icon: BarChart3, tone: 'bg-[#EAF2FF] text-[#1268E8]', route: 'organization' },
+      { title: 'LMS & SSO Setup', desc: 'Connect your learning system in about 10 minutes.', icon: KeyRound, tone: 'bg-[#EEEBFF] text-[#5B3DF5]', route: 'org-guide' },
+      { title: 'Fair Testing & Privacy', desc: 'How we keep scores honest and your data private.', icon: ShieldCheck, tone: 'bg-[#E7F7EF] text-[#0F8A5F]', route: 'integrity' },
+      { title: 'Pricing', desc: '$7 per person in team packs. Dashboard included.', icon: Award, tone: 'bg-[#110045] text-white', route: 'organization', anchor: 't-price', featured: true },
+    ],
+  },
+];
+
 interface HeaderNavProps {
   activeRoute: ActiveRoute;
   onNavigate: (route: ActiveRoute, anchor?: string) => void;
@@ -52,6 +100,13 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [menu, setMenu] = useState<string | null>(null);
+
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(null);
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -87,97 +142,102 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
   return (
     <>
       <header
+        onMouseLeave={() => setMenu(null)}
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-          scrolled || activeRoute !== 'home'
-            ? 'bg-white/94 backdrop-blur-xl border-b border-[#D9E2EE] shadow-[0_8px_30px_rgba(31,63,108,0.07)]'
-            : 'bg-[#F6F8FC]/88 backdrop-blur-xl border-b border-[#D9E2EE]/80'
+          scrolled || activeRoute !== 'home' || menu
+            ? 'bg-white/95 backdrop-blur-xl border-b border-[#E3E9F1] shadow-[0_6px_24px_rgba(17,0,69,0.06)]'
+            : 'bg-white/70 backdrop-blur-xl border-b border-transparent'
         }`}
       >
-        <div
-          className="h-[2px] bg-[#168FF0] transition-all duration-150"
-          style={{ width: `${scrollProgress}%` }}
-        />
+        <div className="h-[2px] bg-[#168FF0] transition-all duration-150" style={{ width: `${scrollProgress}%` }} />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-4">
-          <button
-            onClick={() => go('home')}
-            className="text-left focus:outline-none cursor-pointer shrink-0"
-            aria-label="Go to Vivoki Home"
-          >
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-6">
+          <button onClick={() => go('home')} className="shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#168FF0] cursor-pointer" aria-label="Go to Vivoki Home">
             <VivokiLogo variant="light" size="md" />
           </button>
 
-          {/* Desktop Navigation — visible from xl+ so 768px–1279px stays crisp with zero clipping */}
-          <nav className="hidden xl:flex items-center gap-1">
-            {[
-              { label: 'Platform', action: () => go('platform'), active: activeRoute === 'platform' },
-              { label: 'Pillars', action: () => go('assessment', 'a-score'), active: false },
-              { label: 'How It Works', action: () => go('assessment', 'a-how'), active: false },
-              { label: 'Simulations', badge: '95', action: () => go('simulations'), active: activeRoute === 'simulations' },
-              { label: 'Curriculum', action: () => go('learn'), active: activeRoute === 'learn' },
-              {
-                label: 'Enterprise',
-                badge: 'DEMO',
-                action: () => go('org-hr'),
-                active: activeRoute === 'org-hr' || activeRoute === 'org-employee' || activeRoute === 'organization',
-              },
-              { label: 'Verify ID', action: () => go('verify'), active: activeRoute === 'verify' },
-              { label: 'Pricing', action: () => go('organization', 't-price'), active: false },
-            ].map((item) => (
-              <button
-                key={item.label}
-                onClick={item.action}
-                className={`px-3 py-1.5 rounded-lg text-[13px] font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                  item.active
-                    ? 'bg-[#EAF2FF] text-[#0A1230]'
-                    : 'text-[#5F6E84] hover:text-[#0A1230] hover:bg-[#EEF3F8]'
-                }`}
-              >
-                <span>{item.label}</span>
-                {item.badge && (
-                  <span
-                    className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md leading-none ${
-                      item.badge === 'DEMO'
-                        ? 'bg-[#EAF8F2] text-[#16815E] border border-[#CBE6DC]'
-                        : 'bg-[#EAF2FF] text-[#1268E8]'
-                    }`}
+          <nav className="hidden xl:flex items-center gap-1" aria-label="Main">
+            {NAV.map((item) => {
+              const isOpen = menu === item.label;
+              const isActive = item.routes.includes(activeRoute);
+              const base = `relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition-colors cursor-pointer ${
+                isOpen || isActive ? 'text-[#1268E8]' : 'text-[#1A1B3A] hover:text-[#1268E8]'
+              } hover:bg-[#F1F6FD] ${isOpen ? 'bg-[#F1F6FD]' : ''}`;
+              if (!item.items) {
+                return (
+                  <button key={item.label} onMouseEnter={() => setMenu(null)} onClick={() => go(item.route!, item.anchor)} className={base}>
+                    {item.label}
+                  </button>
+                );
+              }
+              return (
+                <div key={item.label} className="relative" onMouseEnter={() => setMenu(item.label)}>
+                  <button
+                    onClick={() => setMenu(isOpen ? null : item.label)}
+                    aria-expanded={isOpen}
+                    aria-haspopup="true"
+                    className={base}
                   >
-                    {item.badge}
-                  </span>
-                )}
-              </button>
-            ))}
+                    {item.icon && <item.icon className="h-4 w-4" />}
+                    {item.label}
+                    {item.badge && <span className="rounded-full bg-[#E6F0FF] px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#1268E8]">{item.badge}</span>}
+                    <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                        transition={{ duration: 0.18, ease: 'easeOut' }}
+                        className="absolute left-1/2 top-full z-50 w-[440px] -translate-x-1/2 pt-3"
+                      >
+                        <div className="rounded-2xl border border-[#E6ECF3] bg-white p-2 shadow-[0_24px_60px_-12px_rgba(17,0,69,0.22)]">
+                          {item.items.map((sub) => (
+                            <button
+                              key={sub.title}
+                              onClick={() => { setMenu(null); go(sub.route, sub.anchor); }}
+                              className={`group flex w-full items-start gap-4 rounded-xl p-3.5 text-left transition-colors cursor-pointer hover:bg-[#F3F7FD] ${sub.featured ? 'mt-1 bg-[#F7F9FC]' : ''}`}
+                            >
+                              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${sub.tone}`}>
+                                <sub.icon className="h-[18px] w-[18px]" />
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="flex items-center gap-2 text-[15px] font-semibold text-[#110045] transition-colors group-hover:text-[#1268E8]">
+                                  {sub.title}
+                                  {sub.tag && <span className="rounded-md bg-[#E6F0FF] px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-[#1268E8]">{sub.tag}</span>}
+                                </span>
+                                <span className="mt-0.5 block text-[13px] leading-5 text-[#5F6B85]">{sub.desc}</span>
+                              </span>
+                              <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#1268E8] opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            </button>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </nav>
 
-          {/* Right Action Controls */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={onOpenCookies}
-              title="Cookie & Privacy Settings"
-              aria-label="Cookie & Privacy Settings"
-              className="p-2 rounded-lg text-[#8290A5] hover:text-[#0A1230] hover:bg-[#EEF3F8] transition-colors cursor-pointer"
-            >
-              <SlidersHorizontal className="w-4 h-4" />
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button onClick={onOpenCookies} className="hidden lg:inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-[#5F6B85] transition-colors hover:bg-[#F1F6FD] hover:text-[#110045] cursor-pointer">
+              <Cookie className="h-4 w-4" />Cookies
             </button>
-
-            <button
-              onClick={() => onOpenAuth('signin')}
-              className="hidden sm:inline-flex px-3.5 py-2 rounded-lg text-[13px] font-semibold text-[#0A1230] hover:bg-[#EEF3F8] transition-colors cursor-pointer"
-            >
+            <button onClick={() => onOpenAuth('signin')} className="hidden sm:inline-flex rounded-full px-4 py-2 text-[15px] font-medium text-[#110045] transition-colors hover:bg-[#F1F6FD] hover:text-[#1268E8] cursor-pointer">
               Sign in
             </button>
-
             <button
               onClick={() => onOpenAuth('signup')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1268E8] text-white text-[13px] font-bold hover:bg-[#0A1230] shadow-sm transition-all cursor-pointer"
+              className="inline-flex items-center rounded-xl bg-[#110045] px-5 py-2.5 text-[15px] font-semibold text-white shadow-[0_8px_20px_-6px_rgba(17,0,69,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1268E8] hover:shadow-[0_12px_26px_-8px_rgba(18,104,232,0.6)] active:translate-y-0 cursor-pointer"
             >
-              <span>Get Started</span>
+              Get Started
             </button>
-
             <button
               onClick={() => setDrawerOpen(true)}
               aria-label="Toggle navigation menu"
-              className="p-2 rounded-xl text-[#0A1230] bg-white hover:bg-[#EEF3F8] border border-[#D2DDE9] transition-colors cursor-pointer"
+              className="xl:hidden p-2 rounded-xl text-[#110045] bg-white hover:bg-[#F1F6FD] border border-[#E3E9F1] transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
